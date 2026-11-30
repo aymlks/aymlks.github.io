@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aymlks.jp/</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aymlks.jp/characters.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://aymlks.jp/gallery.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://aymlks.jp/gallery.html</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://aymlks.jp/latest.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://aymlks.jp/ep00.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aymlks.jp/ep01.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -44,4 +44,5 @@
   <url><loc>https://aymlks.jp/g10.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://aymlks.jp/g11.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://aymlks.jp/g12.html</loc><lastmod>2026-11-23</lastmod></url>
+  <url><loc>https://aymlks.jp/g13.html</loc><lastmod>2026-12-01</lastmod></url>
 </urlset>
