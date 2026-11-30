@@ -33,10 +33,18 @@
   .back { text-align:center; margin-top:20px; }
   .back a { color:#1a6fb5; }
   footer { text-align:center; color:#767676; font-size:13px; padding:20px; }
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:50}
-.overlay.open{display:flex}
-.overlay img{max-width:100%;max-height:100%;object-fit:contain}
-.ovl-close{position:absolute;top:10px;right:14px;background:rgba(255,255,255,.18);color:#fff;border:none;font-size:26px;line-height:1;width:44px;height:44px;border-radius:50%}
+.viewer{position:fixed;inset:0;background:rgba(0,0,0,.95);display:none;z-index:60}
+.viewer.open{display:block}
+.viewer .stage{position:absolute;inset:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center}
+.viewer .stage img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center center;user-select:none;-webkit-user-drag:none}
+.v-btn{position:absolute;background:rgba(255,255,255,.16);color:#fff;border:none;border-radius:50%;width:46px;height:46px;font-size:24px;line-height:1;z-index:2}
+.v-close{top:10px;right:12px;font-size:26px}
+.v-prev{left:10px;top:50%;margin-top:-23px}
+.v-next{right:10px;top:50%;margin-top:-23px}
+.v-btn.off{visibility:hidden}
+.v-label{position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#fff;font-size:14px;z-index:2;pointer-events:none}
+.v-label span{background:rgba(0,0,0,.45);padding:4px 14px;border-radius:999px}
+.v-open{position:absolute;right:12px;bottom:48px;z-index:2;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:13px;padding:7px 14px;border-radius:999px}
 </style>
 </head>
 <body>
@@ -46,8 +54,14 @@
 </header>
 <main>
   <a class="zoom" href="episodes/ep15.jpg"><img src="episodes/ep15.jpg" alt="Panel 1 / In a classroom after school, Kyoka shows a small box and asks: &quot;I want to decorate this little box and make it cute.&quot; Ami puffs up eagerly: &quot;Leave the decorating to me!&quot; Lisa is with them. Panel 2 / Kyoka adds: &quot;Keep it small, please.&quot; Ami and Lisa set to work, decorating the box with ribbons, flowers, and beads. Panel 3 / Ami presents the finished box — but almost no decoration can be seen on it. Kyoka looks puzzled: &quot;...Where's the decoration?&quot; Panel 4 / When Lisa holds a magnifying glass up to the box, a gorgeous, jewel-like decoration appears — in miniature. Lisa answers proudly: &quot;I made it luxurious, of course.&quot; Kyoka gasps: &quot;It's tiny!&quot;"></a>
-  <div class="overlay" id="ovl"><button class="ovl-close" type="button" aria-label="閉じる">×</button><img src="episodes/ep15.jpg" alt=""></div>
-  <p style="text-align:center;color:#767676;font-size:13px;margin:6px 0 0;">画像をタップすると拡大表示できます。左右にフリックしても移動できます</p>
+  <div class="viewer" id="ovl">
+  <div class="stage"><img id="ovl-img" src="episodes/ep15.jpg" alt=""></div>
+  <button class="v-btn v-close" type="button" aria-label="閉じる">×</button>
+  <button class="v-btn v-prev" type="button" aria-label="前の話">‹</button>
+  <button class="v-btn v-next" type="button" aria-label="次の話">›</button>
+  <div class="v-label"><span>第15話「小箱のおめかし」</span></div>
+</div>
+  <p style="text-align:center;color:#767676;font-size:13px;margin:6px 0 0;">画像をタップすると拡大できます（ピンチでも拡大できます）。左右にフリックしても移動できます</p>
   <a class="xbtn" href="https://x.com/aymlks">この話をXで見る（いいね・フォローはこちら）</a>
   <div class="nav">
     <a href="ep14.html">← 前へ</a>
@@ -58,44 +72,125 @@
 <footer>© AYMLKS</footer>
 <script>
 (function(){
-  var links = document.querySelectorAll('.nav a');
-  var prev = null, next = null;
-  links.forEach(function(a){
-    if (a.classList.contains('off')) return;
-    if (a.textContent.indexOf('前へ') >= 0) prev = a.getAttribute('href');
-    if (a.textContent.indexOf('次へ') >= 0) next = a.getAttribute('href');
+  var ovl = document.getElementById('ovl');
+  var img = document.getElementById('ovl-img');
+  var labelSpan = ovl.querySelector('.v-label span');
+  var openLink = ovl.querySelector('.v-open');
+  var btnPrev = ovl.querySelector('.v-prev');
+  var btnNext = ovl.querySelector('.v-next');
+  var btnClose = ovl.querySelector('.v-close');
+  var stage = ovl.querySelector('.stage');
+  var items = [{src: img.getAttribute('src'), label: "第15話「小箱のおめかし」"}];
+  var idx = 0;
+  var PREV_URL = "ep14.html";
+  var NEXT_URL = "ep16.html";
+  var scale = 1, tx = 0, ty = 0;
+  function apply(){ img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
+  function reset(){ scale = 1; tx = 0; ty = 0; apply(); }
+  
+  function show(i){ reset(); btnPrev.classList.toggle('off', !canPrev()); btnNext.classList.toggle('off', !canNext()); }
+  
+  function canPrev(){ return !!PREV_URL; }
+  function canNext(){ return !!NEXT_URL; }
+  function goPrev(){ if (PREV_URL) location.href = PREV_URL; }
+  function goNext(){ if (NEXT_URL) location.href = NEXT_URL; }
+  function closeViewer(){ ovl.classList.remove('open'); document.body.style.overflow = ''; reset(); }
+  btnClose.addEventListener('click', closeViewer);
+  btnPrev.addEventListener('click', goPrev);
+  btnNext.addEventListener('click', goNext);
+  document.addEventListener('keydown', function(e){
+    if (!ovl.classList.contains('open')) return;
+    if (e.key === 'Escape') closeViewer();
+    if (e.key === 'ArrowLeft') goPrev();
+    if (e.key === 'ArrowRight') goNext();
   });
-  var sx = 0, sy = 0, tracking = false;
-  document.addEventListener('touchstart', function(e){
-    if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true; }
-  }, {passive:true});
-  document.addEventListener('touchend', function(e){
-    if (!tracking) return; tracking = false;
-    var dx = e.changedTouches[0].clientX - sx;
-    var dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0 && next) location.href = next;
-      if (dx > 0 && prev) location.href = prev;
+  
+  window.__openViewer = function(){ show(0); ovl.classList.add('open'); document.body.style.overflow = 'hidden'; };
+  // ---- gestures ----
+  var t1 = null, pinch = null, lastTap = 0, downPos = null;
+  function dist(a, b){ var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY; return Math.sqrt(dx*dx + dy*dy); }
+  function mid(a, b){ return {x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2}; }
+  stage.addEventListener('touchstart', function(e){
+    if (e.touches.length === 1) {
+      t1 = {x: e.touches[0].clientX, y: e.touches[0].clientY, tx: tx, ty: ty, moved: false};
+      downPos = {x: t1.x, y: t1.y};
+      pinch = null;
+    } else if (e.touches.length === 2) {
+      pinch = {d: dist(e.touches[0], e.touches[1]), scale: scale, m: mid(e.touches[0], e.touches[1]), tx: tx, ty: ty};
+      t1 = null;
     }
-  }, {passive:true});
+  }, {passive: true});
+  stage.addEventListener('touchmove', function(e){
+    e.preventDefault();
+    if (pinch && e.touches.length === 2) {
+      var nd = dist(e.touches[0], e.touches[1]);
+      var ns = Math.max(1, Math.min(4, pinch.scale * nd / pinch.d));
+      var nm = mid(e.touches[0], e.touches[1]);
+      scale = ns;
+      tx = pinch.tx + (nm.x - pinch.m.x);
+      ty = pinch.ty + (nm.y - pinch.m.y);
+      apply();
+    } else if (t1 && e.touches.length === 1) {
+      var dx = e.touches[0].clientX - t1.x, dy = e.touches[0].clientY - t1.y;
+      if (Math.abs(dx) + Math.abs(dy) > 8) t1.moved = true;
+      if (scale > 1) { tx = t1.tx + dx; ty = t1.ty + dy; apply(); }
+    }
+  }, {passive: false});
+  stage.addEventListener('touchend', function(e){
+    if (pinch) {
+      if (e.touches.length === 0) { pinch = null; if (scale < 1.05) reset(); }
+      return;
+    }
+    if (!t1) return;
+    var wasMoved = t1.moved;
+    var dx = e.changedTouches[0].clientX - t1.x;
+    var dy = e.changedTouches[0].clientY - t1.y;
+    t1 = null;
+    if (scale <= 1) {
+      if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) goNext(); else goPrev();
+        return;
+      }
+      if (!wasMoved) {
+        var now = Date.now();
+        if (now - lastTap < 300) { scale = 2.5; tx = 0; ty = 0; apply(); lastTap = 0; }
+        else lastTap = now;
+      }
+    } else {
+      if (!wasMoved) {
+        var now2 = Date.now();
+        if (now2 - lastTap < 300) { reset(); lastTap = 0; }
+        else lastTap = now2;
+      }
+    }
+  }, {passive: true});
+  stage.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var ns = Math.max(1, Math.min(4, scale * (e.deltaY < 0 ? 1.15 : 0.87)));
+    scale = ns; if (scale < 1.05) reset(); else apply();
+  }, {passive: false});
 })();
 </script>
 <script>
 (function(){
   var link = document.querySelector('a.zoom');
+  if (link) link.addEventListener('click', function(e){ e.preventDefault(); window.__openViewer(); });
+  // page-level flick navigation (viewer closed)
   var ovl = document.getElementById('ovl');
-  if (!link || !ovl) return;
-  link.addEventListener('click', function(e){
-    e.preventDefault();
-    ovl.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-  ovl.addEventListener('click', function(e){
-    if (e.target.tagName !== 'IMG') {
-      ovl.classList.remove('open');
-      document.body.style.overflow = '';
+  var sx = 0, sy = 0, tracking = false;
+  document.addEventListener('touchstart', function(e){
+    if (ovl.classList.contains('open')) return;
+    if (e.touches.length === 1) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true; }
+  }, {passive:true});
+  document.addEventListener('touchend', function(e){
+    if (ovl.classList.contains('open') || !tracking) return; tracking = false;
+    var dx = e.changedTouches[0].clientX - sx;
+    var dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && "ep16.html") location.href = "ep16.html";
+      if (dx > 0 && "ep14.html") location.href = "ep14.html";
     }
-  });
+  }, {passive:true});
 })();
 </script>
 </body>
