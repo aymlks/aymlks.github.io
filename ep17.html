@@ -65,7 +65,7 @@
   <a class="xbtn" href="https://x.com/aymlks/status/2126270220767580513">この話をXで見る（いいね・フォローはこちら）</a>
   <div class="nav">
     <a href="ep16.html">← 前へ</a>
-    <a href="latest.html">次へ →</a>
+    <a href="ep18.html">次へ →</a>
   </div>
   <p class="back"><a href="index.html">各話リンク集（トップ）へ戻る</a></p>
 </main>
@@ -83,7 +83,7 @@
   var items = [{src: img.getAttribute('src'), label: "第17話「秋の音の行方」"}];
   var idx = 0;
   var PREV_URL = "ep16.html";
-  var NEXT_URL = "latest.html";
+  var NEXT_URL = "ep18.html";
   var scale = 1, tx = 0, ty = 0;
   function apply(){ img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')'; }
   function reset(){ scale = 1; tx = 0; ty = 0; apply(); }
@@ -187,7 +187,7 @@
     var dx = e.changedTouches[0].clientX - sx;
     var dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) >= 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0 && "latest.html") location.href = "latest.html";
+      if (dx < 0 && "ep18.html") location.href = "ep18.html";
       if (dx > 0 && "ep16.html") location.href = "ep16.html";
     }
   }, {passive:true});
