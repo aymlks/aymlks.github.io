@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GZMKFWWKSS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-GZMKFWWKSS');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>妙に平和な今日の運勢 - AYMLKS</title>
+<meta name="description" content="みくじを引いて見る、今日の運勢です。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="妙に平和な今日の運勢">
+<meta property="og:image" content="https://aymlks.jp/og_mikuji.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { color-scheme: light; }
+  body { margin:0; font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif; background:#fdf8f0; color:#333; line-height:1.7; }
+  header { background:#fff; border-bottom:3px solid #f2b705; padding:28px 20px 18px; text-align:center; }
+  header .brandlogo { display:block; height:34px; width:auto; margin:0 auto 6px; }
+  header .brand { font-size:13px; letter-spacing:.35em; color:#8a5f00; margin:0; }
+  header h1 { font-size:22px; margin:8px 0 4px; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 40px; }
+  .topart { display:block; width:100%; height:auto; border-radius:12px; margin-bottom:14px; }
+  .intro { text-align:center; font-size:14px; color:#555; }
+  .drawbox { text-align:center; margin:18px 0; }
+  .drawbtn { background:#f2b705; color:#5a4300; border:none; border-radius:999px; padding:14px 42px; font-size:17px; font-weight:bold; font-family:inherit; cursor:pointer; }
+  .drawbtn:active { transform:scale(.97); }
+  .stage { margin-top:6px; }
+  .stageface { width:210px; max-width:70vw; height:auto; border-radius:14px; border:3px solid #f2b705; background:#fff; margin:0 auto; }
+  .shaking { font-size:13px; color:#8a5f00; margin:2px 0 0; }
+  @keyframes shakebox { 0%,100% { transform:rotate(0deg); } 20% { transform:rotate(-7deg); } 40% { transform:rotate(6deg); } 60% { transform:rotate(-5deg); } 80% { transform:rotate(4deg); } }
+  @keyframes charshake { 0%,100% { transform:rotate(0deg) translateY(0); } 25% { transform:rotate(-3.6deg) translateY(-5px); } 50% { transform:rotate(0deg) translateY(0); } 75% { transform:rotate(3.6deg) translateY(-5px); } }
+  .shaking-char { animation:charshake .32s ease-in-out 6; transform-origin:50% 100%; }
+  .shaking-box { animation:shakebox .28s ease-in-out 4; transform-origin:100px 170px; }
+  @keyframes stickout { from { transform:translateY(46px); opacity:0; } 25% { opacity:1; } to { transform:translateY(0); opacity:1; } }
+  .stick-out { animation:stickout .55s ease-out forwards; }
+  .slip { display:none; background:#fff; border:2px solid #e8d9ae; border-radius:6px; padding:22px 20px; max-width:420px; margin:0 auto; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  .slip .face { display:block; width:96px; height:96px; object-fit:cover; border-radius:50%; border:3px solid #f2b705; margin:0 auto; }
+  .slip .unsei { text-align:center; font-size:32px; font-weight:bold; letter-spacing:.3em; margin:12px 0 2px; }
+  .slip .poem { text-align:center; font-size:14px; color:#555; border-bottom:1px solid #eee0bd; padding-bottom:12px; margin:6px 0 12px; }
+  .poemnote { text-align:center; font-size:11px; color:#a08c5a; margin:-6px 0 10px; }
+  .comment { text-align:center; font-size:14px; color:#7a5c14; background:#fdf3d8; border-radius:10px; padding:8px 10px; margin:12px 0 4px; }
+  .slip dl { margin:0; }
+  .slip .row { display:flex; gap:10px; padding:7px 0; border-bottom:1px dashed #eee0bd; font-size:14px; }
+  .slip .row:last-child { border-bottom:none; }
+  .slip dt { flex:0 0 5.5em; font-weight:bold; color:#8a5f00; }
+  .slip dd { margin:0; flex:1; }
+  .slip .motto { text-align:center; color:#8a5f00; font-size:14px; letter-spacing:.2em; margin:14px 0 0; }
+  h2.more { font-size:17px; border-left:6px solid #f2b705; padding-left:10px; margin:30px 0 10px; }
+  .linkcard { display:block; background:#fff; border:1px solid #eee0bd; border-radius:12px; padding:12px 16px; margin:10px 0; color:#333; text-decoration:none; }
+  .linkcard .t { font-weight:bold; }
+  .linkcard .d { font-size:13px; color:#767676; }
+  .back { text-align:center; margin-top:20px; }
+  .back a { color:#1a6fb5; }
+  footer { text-align:center; color:#767676; font-size:13px; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <img class="brandlogo" src="logo.png" alt="AYMLKS">
+  <p class="brand">『今日も妙に平和です。』</p>
+  <h1>妙に平和な今日の運勢</h1>
+</header>
+<main>
+  <img class="topart" src="banner.jpg" alt="『今日も妙に平和です。』の6人">
+  <p class="intro">今日の案内役が、平和みくじを引いてくれます。</p>
+  <div class="drawbox" id="drawbox">
+    <div class="stage" id="stage">
+      <img class="stageface holdimg" id="hold_0" src="mikuji_hold/hold_ami.webp" alt="あみ" style="display:none">
+      <img class="stageface holdimg" id="hold_1" src="mikuji_hold/hold_yukina.webp" alt="ゆきな" style="display:none">
+      <img class="stageface holdimg" id="hold_2" src="mikuji_hold/hold_makoto.webp" alt="まこと" style="display:none">
+      <img class="stageface holdimg" id="hold_3" src="mikuji_hold/hold_risa.webp" alt="りさ" style="display:none">
+      <img class="stageface holdimg" id="hold_4" src="mikuji_hold/hold_kyoka_smile.webp" alt="きょうか" style="display:none">
+      <img class="stageface holdimg" id="hold_5" src="mikuji_hold/hold_shion.webp" alt="しおん" style="display:none">
+      <p class="shaking" id="shaking">案内役が来ます…</p>
+    </div>
+  </div>
+
+  <div class="slip" id="slip">
+    <img class="face faceimg" id="face_0" src="mikuji_face/face_ami.jpg" alt="あみ">
+    <img class="face faceimg" id="face_1" src="mikuji_face/face_yukina.jpg" alt="ゆきな" style="display:none">
+    <img class="face faceimg" id="face_2" src="mikuji_face/face_makoto.jpg" alt="まこと" style="display:none">
+    <img class="face faceimg" id="face_3" src="mikuji_face/face_risa.jpg" alt="りさ" style="display:none">
+    <img class="face faceimg" id="face_4" src="mikuji_face/face_kyoka.jpg" alt="きょうか" style="display:none">
+    <img class="face faceimg" id="face_5" src="mikuji_face/face_shion.jpg" alt="しおん" style="display:none">
+    <p class="unsei" id="unsei"></p>
+    <p class="poem" id="poem"></p>
+    <p class="poemnote" id="poemnote" style="display:none"></p>
+    <dl id="rows"></dl>
+    <p class="comment" id="comment"></p>
+    <p class="motto">― 期待は明日へ ―</p>
+  </div>
+
+  <p class="redrawbox" id="redrawbox" style="display:none; text-align:center; margin-top:16px;">
+    <button class="drawbtn" type="button" id="redraw">もう一度引く</button>
+  </p>
+
+  <h2 class="more">つぎは、こちらもどうぞ</h2>
+  <a class="linkcard" href="https://aymlks.jp/">
+    <span class="t">四コマを読む</span>
+    <div class="d">『今日も妙に平和です。』の各話はこちら。</div>
+  </a>
+</main>
+<footer>© AYMLKS</footer>
+<script>
+(function(){
+  // キャラクター（色は元々の設定）
+  var faces = [
+    {src:'thumbs/char_ami.jpg', hold:'mikuji_hold/hold_ami.webp', name:'あみ', color:'#d94f4f'},
+    {src:'thumbs/char_yukina.jpg', hold:'mikuji_hold/hold_yukina.webp', name:'ゆきな', color:'#5b84c4'},
+    {src:'thumbs/char_makoto.jpg', hold:'mikuji_hold/hold_makoto.webp', name:'まこと', color:'#4d9e63'},
+    {src:'thumbs/char_risa.jpg', hold:'mikuji_hold/hold_risa.webp', name:'りさ', color:'#e08a2e'},
+    {src:'thumbs/char_kyoka.jpg', hold:'mikuji_hold/hold_kyoka_smile.webp', name:'きょうか', color:'#3a3a3a'},
+    {src:'thumbs/char_shion.jpg', hold:'mikuji_hold/hold_shion.webp', name:'しおん', color:'#8a5fc0'}
+  ];
+  // 段階（凶の代わりに平和。一番悪い結果は「平和？」）
+  var grades = ['特平和','大平和','大平和','中平和','中平和','小平和','平和？'];
+  var poems = [
+    'こたつの上の みかんは丸く 今日もまた 何も起こらぬ 良い日なりけり',
+    'プリンの上の 光は揺れて 急ぐほど 遠回りだと 知る日なりけり',
+    '放課後の 空に飛行機 一すじの 雲を眺める 余裕を持とう',
+    '忘れ物 探す途中で 見つけたり なくしたはずの 大事なものが',
+    '新しい 朝の光に 背を伸ばし 小さな一歩 それで十分',
+    '雨上がり 傘をたためば 虹の端 濡れた靴先 もう乾く頃',
+    '焼きたての パンの香りが 朝を呼ぶ 急ぐ足にも 小さな幸せ',
+    '電車の窓 流れる町を 眺めつつ 次の駅まで 夢の中かな',
+    '湯気の立つ お茶を両手に 持ちながら 今日の心配 ほどけていけり',
+    '夕焼けの 空を見上げて 帰る道 足音軽く 影も伸びゆく',
+    '新しい 靴をおろして 歩く朝 いつもの道が 少し違って',
+    '星空に 明日の天気を 尋ねても 答えは風の 向き次第なり',
+    '書きかけの 手紙を置いて 眠る夜 言いたいことは 朝に持ち越し',
+    '洗濯の シャツが風に 揺れる午後 乾くまで のんびり待つも また一興',
+    'ノートの端 落書きひとつ 増える日は 退屈そうで 実は豊かに',
+    '信号の 青を待ちつつ 空見れば 雲の進みも 我とおなじく',
+    '自販機の お釣りの音の 軽やかさ 小銭ひとつに 運は宿らむ',
+    '猫のする あくびの奥に 昼下がり 急ぐ心も とけて消えゆく',
+    '夜更けの 台所にて 冷蔵庫 低く唸りて 家を守れり',
+    'ホームにて ベンチに座る 数分も 旅の心地の するものなりけり',
+    '昼寝して 目覚めた部屋の 静けさに 午後の光は まだ残りけり',
+    '風鈴の 音に誘われ 昼下がり 涼しさひとつ 窓辺に届く',
+    '切手をば 舐めて貼りつつ 思うこと 届く頃には 季節も変わらむ',
+    '横断の 白線踏んで 渡る朝 リズム良ければ 一日も良し',
+    'ゆでたまご 殻のむきやす 日によりて 今日の調子を 占うごとし',
+    '階段を 一段とばし 登る日の 軽き心は 誰にも止めず',
+    'エレベーター 上がる間だけ 立つ沈黙 降りれば皆の 顔のほぐれり',
+    '蝉の声 降り注ぐ下 木陰にて 読む本の頁 進まざりけり',
+    '金魚鉢 ゆらりと泳ぐ 赤き影 眺めるうちに 時もゆるやか',
+    '扇風機 首を振りつつ 風を分け 誰のところへ 涼しさ運ぶ',
+    '蚊取りの 煙くゆらす 夕間暮れ 夏の匂いは かくも懐かし',
+    'スイカの種 飛ばして遊ぶ 庭先に 距離を競うも 笑いが勝てり',
+    '麦わらを 深くかぶれば 日差しさえ 少し遠慮を する心地なり',
+    'てるてるを 軒に吊るして 眠る夜 晴れるかどうか 夢に任せむ',
+    'シャボン玉 ふわりと飛んで 消えるまで 子どもの声の 高く響けり',
+    '紙飛行機 窓から放つ 放課後に 風の気まぐれ 任せて飛べり',
+    '虫めがね 通して見れば 葉の筋も 知らぬ世界の 地図のごとくに',
+    '砂時計 落ちる砂ほど 静かなり 待つ時間にも 味はあるべし',
+    '暦をば 一枚めくる 朝の儀式 新しい日は 白紙のままに',
+    '鉛筆を 削る音する 静かな夜 芯の尖りと 心も尖らず',
+    '消しゴムの カスを集めて 練り消しに 失敗さえも 遊びに変わる',
+    '牛乳を 温める間の 待ち時間 鍋の湯気さえ 急かさず眺む',
+    '味噌汁の 具材は日々の 巡り合わせ 今日の豆腐は 角の立ちけり',
+    '布団干す ベランダ越しの 青い空 今夜の眠り 約束されり',
+    '雪の朝 誰かの足跡 たどりつつ 自分の一歩 重ねて歩く',
+    '花びらが 舞うのを追って 振り返る 春の通りは 足音も軽し',
+    '紅葉の葉 手のひらほどの 小さき秋 拾うかどうか 迷うも楽し',
+    '短冊に 願いを書いて 結ぶ夜 字の拙さも 星は笑わず',
+    '月見れば 団子の数を 数え直し 食べる順番 悩むも平和',
+    '蛍火の 明滅ひとつ 追ううちに 闇の深さも 怖くはあらじ'
+  ];
+  // ことわざもじり（歌の欄に時々出る。1本目はユーザーの作）
+  var parodies = [
+    {t:'石橋を叩いて戻る', g:'石橋を叩いても渡らない慎重な人のことを言う'},
+    {t:'犬も歩けば棒に座る', g:'出歩いた先で棒に腰かけて休む様'},
+    {t:'急がば電話', g:'急ぐ用件は出向かず電話で済ませること'},
+    {t:'石の上にも三年、石のまま', g:'三年座って温まったのは石のほう'},
+    {t:'棚からボタボタ', g:'思わぬところから水漏れが起こる様'},
+    {t:'猿も木で居眠り', g:'木登りの名人も木の上で居眠り'},
+    {t:'猫に小箱', g:'狭いところでも安らげることを言う'},
+    {t:'豚に真珠、泥まみれ', g:'真珠の首飾りのまま泥に転がる豚'},
+    {t:'馬の耳に念仏、右から左', g:'言い聞かせても右から左に聞き流す様'},
+    {t:'井の中の蛙、今日も平和', g:'大海を知らず井戸の中で今日も満足な蛙'},
+    {t:'虎の威を借りて昼寝', g:'借りた虎の威光の使い道が昼寝だけ'},
+    {t:'団子より花', g:'実利より見た目の美しさを取ること'},
+    {t:'郷に入っては郷で昼寝', g:'よその土地でも気にせず昼寝する人'},
+    {t:'覆水盆に返らず、雑巾', g:'元に戻らないので雑巾で拭いて片付けること'},
+    {t:'一石無鳥', g:'投げた石だけが残り鳥は一羽もなし'},
+    {t:'七転び八休み', g:'転ぶたび起き上がらず休む人'},
+    {t:'塵も積もれば山の手前', g:'長年積もっても山の一歩手前で止まる塵'},
+    {t:'休止も力なり', g:'力を出す代わりに休むことに力を使う人'},
+    {t:'二度寝の三文の徳', g:'早起きせず二度寝する心地よさ'},
+    {t:'嘘も方便、言い出せず', g:'嘘をつこうにも口に出せない人'},
+    {t:'灯台もと暮らし', g:'灯台の下で灯り要らずな生活する人'},
+    {t:'弘法にも筆の誤り、そっと直す', g:'名人にもある誤りをそっと直す様'},
+    {t:'河童の風呂流し', g:'河童でも風呂でくつろぎたい様子'},
+    {t:'泣きっ面に蝶', g:'泣き顔に蝶がとまるのどかな様'},
+    {t:'仏の顔も四度まで', g:'仏以上に許してしまう温厚な人'},
+    {t:'明日は明日で無風', g:'明日になっても無風のまま'},
+    {t:'笑う門には福も寝る', g:'笑いの絶えない家で福まで眠る様'},
+    {t:'転ばぬ先の傘', g:'転ぶより雨を心配して傘を持つ人'},
+    {t:'備えあれど出番なし', g:'いざという時が来ないままの備え'},
+    {t:'善は明日に回す', g:'善と分かって実行だけ明日になる人'}
+  ];
+  // 各方面の文面。段階とは独立に、完全ランダムで引く。
+  // 味付けは「良いことが起こりそうで起こらない」。段階の言葉（大吉・吉など）は文面に使わない
+  var comments = {
+    '特平和': {ami:'今日はとびきり平和だね！何か楽しいこと始めちゃおうよ', yukina:'こんなに穏やかな日は、ゆっくり過ごすのが似合いますね', makoto:'よーし、今日は思いっきり動けそう！体がうずうずするよ', risa:'まあ、特平和。わたくしまで嬉しくなってしまいますわ', kyoka:'条件は全部そろってるわ。あとは普通に過ごせば大丈夫', shion:'何も起きない一日って、実は一番ぜいたくなのかもしれないね'},
+    '大平和': {ami:'うん、今日はいい日になりそう！', yukina:'穏やかな一日になりそうです。温かいお茶でもどうぞ', makoto:'平和だね！この勢いで、今日も元気にいこう', risa:'まあ、大平和。わたくし、お茶を淹れたくなりますわ', kyoka:'大きな問題はなさそう。予定通りで問題ないわ', shion:'静かな日ほど、後から思い出すと良い日だったりするよね'},
+    '中平和': {ami:'ふつうに平和！それで十分じゃないかな', yukina:'ちょうどいい穏やかさですね。無理のない一日を', makoto:'平和は平和！今日ものんびりいこうよ', risa:'中平和ですのね。穏やかなのは、何よりですわ', kyoka:'可もなく不可もなく、ってところね。それが一番安全だわ', shion:'目立たない一日も、誰かにとっては大事な一日なのかも'},
+    '小平和': {ami:'ちょっぴり平和、かな。まあ、そういう日もあるよね', yukina:'少しだけ静かな日ですね。今日はゆっくり休んでください', makoto:'平和が小さめ？じゃあ、おやつで大きくしちゃおう！', risa:'小平和ですのね。控えめな平和も、悪くありませんわ', kyoka:'平和の量は少なめね。念のため、無理はしない方がいいわ', shion:'小さな平和は、気づかないうちに過ぎていくのかもしれないね'},
+    '平和？': {ami:'平和……なのかな？まあ、何も起きなければ平和だよね！', yukina:'平和かどうかは、今日が終わる頃に分かるかもしれませんね', makoto:'平和に「？」がついてる！でも、何も起きなきゃ勝ちだよ', risa:'平和、ですの？疑問符つきの平和も、なんだか素敵ですわ', kyoka:'判定は保留、ってことね。結果は一日の終わりに確認しましょう', shion:'誰も見ていないところでは、もう平和になっているのかも'}
+  };
+  var sections = [
+    {name:'願望', w:1, pool:[
+      '叶います。今日の小さな一歩が、思ったより効いてきます。',
+      '叶います。誰かと一緒だと、もっと早くなりそうです。',
+      '叶う日が近づいています。本人の予感より、少しだけ早く。',
+      '願いに追い風です。向かう方向は、間違っていません。',
+      '叶う条件が、ひとつ揃います。残りは時間の問題です。',
+      '思いがけないところから、手がかりが届きます。',
+      '願いは順調です。焦らず進めるほど、形になっていきます。',
+      '一歩で届く距離まで来ています。今日の分は、着実に。',
+      '誰かの何気ない一言が、願いを後押しします。',
+      '準備が実を結びます。下ごしらえの丁寧さが効いてきます。',
+      '叶いそうです。今日はまだ、その一歩手前です。',
+      '叶う気配があります。今日のところは、気配だけです。',
+      '近づいています。本人も気づいていないくらい、ゆっくりと。',
+      '願いは保留中です。良くも悪くも、動きはありません。',
+      '叶うでもなく、遠のくでもなく。現状維持の日です。',
+      '願い事は机の上に置いたままです。今日は別のことをどうぞ。',
+      '進展は小休止です。休んでいる間も、願いは消えません。',
+      '願いへの道は開いています。今日は誰も歩いていません。',
+      '思い描いた未来は、今日も思い描いたままです。',
+      '願いは順番待ちです。列は進んでいないようで、進んでいます。',
+      '叶いそうです。起こりそうで、今日は起こりません。それが平和です。',
+      '今日は叶う前日、かもしれません。確かめる術はありません。',
+      '期待は明日へ。今日の分は、静かに保留です。',
+      '叶いそうな予感だけが、先に届きます。本体はまだ先です。',
+      'あと少しのところで、今日は足踏みです。',
+      '願いに近づく出来事がありそうで、今日はありません。',
+      '期待した知らせは、今日は届きません。明日以降にどうぞ。',
+      '願いは遠回りの途中です。景色は悪くありません。',
+      '手が届きそうで、届きません。その差は、ほんの数センチです。',
+      '今日の願いは、お預けです。預けた先で、静かに育っています。'
+    ]},
+    {name:'健康', w:1, pool:[
+      '絶好調です。温かい飲み物が、さらに味方をします。',
+      '絶好調です。よく噛んで食べると、午後が違います。',
+      '絶好調です。体を動かすと、運気まで巡り出します。',
+      '体の調子は上々です。朝の光を浴びると、さらに整います。',
+      'よく眠れる日です。夜の眠りが、明日の元気を連れてきます。',
+      '軽やかに動けます。階段が、いつもより短く感じます。',
+      '食欲も順調です。温かい汁物がよく合います。',
+      '深呼吸が気持ちよく入ります。それだけで十分な日です。',
+      '疲れが残りにくい日です。夕方まで、同じ調子でいけます。',
+      '体が軽い日です。その軽さで、少し遠回りをどうぞ。',
+      '良好です。何も起こらないのが一番の証拠です。',
+      '良好です。早めに休めば、明日も何も起こりません。',
+      '良好です。肩の力を抜くと、だいたい整います。',
+      '普通です。普通であることが、今日の健康です。',
+      '可もなく不可もなく。体は通常運転です。',
+      '調子は平らです。山も谷も、今日はありません。',
+      '体調の話題が特にありません。それが答えです。',
+      '昨日と同じくらいの元気です。増えもせず、減りもせず。',
+      'なんとなく過ごせます。なんとなく、で十分な日です。',
+      '体は穏やかです。穏やかすぎて、話題に困るくらいです。',
+      '良好、なはずです。不調の予感は、予感のままで終わります。',
+      'たぶん良好です。無理をしなければ、そのたぶんは当たります。',
+      '平和、かどうかは夕方に分かります。今は良好です。',
+      '少し重たい朝です。昼頃には、いつも通りに戻ります。',
+      '元気が出そうで、出切らない日です。温かくして過ごしてください。',
+      '肩や首に、少し力が入っています。意識して抜いてみてください。',
+      '眠気が長引きそうです。大事な判断は、昼食の後に。',
+      '調子は今ひとつです。無理のない予定にしておくと安心です。',
+      '体が休みたがっています。今日は早めに切り上げるのが正解です。',
+      'なんとなく不調、の手前です。その手前で踏みとどまります。'
+    ]},
+    {name:'学業・仕事', w:1, pool:[
+      'はかどります。難しいものから片付けると、夕方が楽になります。',
+      'はかどります。メモを取る手間が、後で大きく効いてきます。',
+      'はかどります。良い知らせが届くかもしれません。連絡は早めに返すのがおすすめです。',
+      '集中力が冴えます。午前中に、重いものを片付けてください。',
+      '良い評価の気配です。地味な作業ほど、目に留まります。',
+      '段取りが冴える日です。先回りの準備が、そのまま効きます。',
+      '相談事は今日がおすすめです。相手の反応も早そうです。',
+      '積み残しが減ります。ひとつ片付くたび、机も心も軽くなります。',
+      '学びが身に入る日です。新しいことは、今日のうちにどうぞ。',
+      '丁寧な仕事が実を結びます。見ている人は、見ています。',
+      '進みます。劇的な展開はありません。それが通常運転です。',
+      'はかどりそうです。大事な場面は、今日は来ません。',
+      '進みます。山場は明日以降に持ち越しです。安心して進めてください。',
+      '通常運転です。特別なことは、今日は起きません。',
+      '進み具合は、いつも通りです。いつも通りが、実は一番です。',
+      '会議も作業も、滞りなく流れます。山場は今日ではありません。',
+      'やることは、淡々と片付きます。淡々、が今日の正解です。',
+      '新しい話は来ません。来ない分、目の前に集中できます。',
+      '進展は地味です。地味ですが、後退もしていません。',
+      '今日の分は、今日の分だけ進みます。それで十分です。',
+      '進むはずです。確認した所に限って、間違いはありません。',
+      'はかどりそうです。はかどるかどうかは、夕方の判断です。',
+      '平和に終わります。終わること自体が、今日の成果です。',
+      '集中が切れやすい日です。大事なものは、短い時間で区切ってどうぞ。',
+      '進みそうで、足踏みの日です。焦らなければ、損はありません。',
+      '連絡待ちが長引きそうです。答えは、今日ではないようです。',
+      '小さな勘違いに注意です。確認をひとつ増やすと安心です。',
+      'やる気が出そうで、出切らない日です。軽いものから手をつけてください。',
+      '予定は少し押します。押す分は、明日の自分が何とかします。',
+      '成果は目立ちません。目立たない日も、積み重ねのうちです。'
+    ]},
+    {name:'金運', w:1, pool:[
+      '上向きです。いつもの買い物で、ひとつ良いものに出会えます。',
+      '上向きです。小さな出費が、良い巡りを連れてきます。',
+      '上向きです。財布を整えた人から、流れが変わります。',
+      '財布の紐を少し緩めても大丈夫な日です。良い買い物ができます。',
+      '思わぬところで、お得な話が舞い込みそうです。',
+      '欲しかったものが、ちょうど手の届く値段になっています。',
+      '小さな臨時収入の気配です。額より、巡りの良さをどうぞ。',
+      '買い物の勘が冴える日です。迷ったら、最初に目に留まった方を。',
+      '節約の成果が、数字になって見えてきます。',
+      'お金が良い仕事をする日です。使った分だけ、気持ちが返ってきます。',
+      '良好です。買わずに済んだ分が、今日の貯金です。',
+      '良好です。大金は動きません。小銭が少し動きます。',
+      '良好です。財布の中身は、昨日とほぼ同じです。それで十分です。',
+      '出ていく分と入る分が、静かに釣り合っています。',
+      '財布は昨日と同じ重さです。それが通常運転です。',
+      '大きな買い物は、今日でなくても困りません。',
+      'レジで並ぶ時間だけ、お金について考える日です。',
+      'ポイントは貯まりそうです。使う日は、まだ先です。',
+      'お得な情報は目に入ります。財布までは届きません。',
+      '小銭入れの中身が、きれいに収まっています。それだけのことです。',
+      '良好、かもしれません。拾いそうで、拾いません。落としそうで、落としません。',
+      '横ばいです。増えもせず、減りもせず。それが一番平和です。',
+      '上がりそうです。今日のところは、上がる前で止まっています。',
+      '臨時収入は、ありそうでありません。今日の分は、気配だけです。',
+      '安くなりそうで、なりません。定価のまま、静かに並んでいます。',
+      '財布を開く回数は多めです。中身の減りは、いつも通りです。',
+      'お得な話は、今日のところは噂止まりです。',
+      '買い時が来そうで、来ません。眺めるだけで終わる日です。',
+      '小さな出費が重なりそうです。重なるだけで、済みます。',
+      '上がりそうな兆しはあります。動くのは、まだ先のようです。'
+    ]},
+    {name:'恋愛', w:1, pool:[
+      '良い日です。笑顔でいることが、一番効きます。',
+      '良い日です。いつもの場所で、良い出会いの気配があります。',
+      '良い日です。声を掛けられたら、笑顔でどうぞ。',
+      'さりげない優しさが、相手にちゃんと届く日です。',
+      '会話が弾みそうです。短いやり取りに、良い余韻が残ります。',
+      '目が合う回数が、少し増える日です。',
+      '誘いがあれば、乗ってみて損はありません。',
+      '思いがけないところで、距離が縮まりそうです。',
+      '素直な一言が効く日です。飾らない言葉をどうぞ。',
+      '好きな人の良いところが、いつもよりよく見えます。',
+      '動きは少なめです。今日は様子見が正解です。',
+      '焦らない方が良い日です。期待は明日へ。',
+      '今日は自分の時間を大切にする日です。それも悪くありません。',
+      'いつも通りの距離感です。それが今日の心地よさです。',
+      '連絡は、来る分だけ返せば十分な日です。',
+      '特別な展開はありません。穏やかな一日です。',
+      '相手のことを考える時間はあります。動く日では、なさそうです。',
+      '並んで歩くなら、いつもの道がちょうど良い日です。',
+      '気持ちは穏やかです。波は立っていません。',
+      '今日は眺める日です。近づくのは、また今度で大丈夫です。',
+      '今日は悪いです。動きはありません。平和なものです。',
+      '今日はお休みです。何も起こらないのが、今日の答えです。',
+      '期待は明日へ。今日の分は、静かに保留です。',
+      '進展は、今日のところはお預けです。',
+      '連絡は来そうで、来ません。画面は静かなままです。',
+      'すれ違いが多い日です。悪意のない、ただのすれ違いです。',
+      '期待した反応は、今日は返ってきません。それだけのことです。',
+      '会いたい気持ちはあります。予定は合いません。',
+      '一歩が踏み出せない日です。踏み出さないのも、平和のうちです。',
+      '今日の分は保留です。気持ちは、明日まで温めてどうぞ。'
+    ]},
+    {name:'おでかけ', w:1, pool:[
+      '寄り道に良いことが待っています。',
+      'いつもと違う道に、新しい発見があります。',
+      '帰り道の空まで味方をする日です。',
+      '足取りの軽い日です。目的地の先に、良い寄り道があります。',
+      '信号の巡りが良い日です。青が続きます。',
+      '行き先で、ちょうど良いタイミングに恵まれます。',
+      '初めての道でも、迷わず進める日です。',
+      '窓の外の景色が、いつもよりご褒美に見えます。',
+      '帰りに、ちょっと良いものを見つけられそうです。',
+      '人混みを避けて通れる日です。歩くのが楽しくなります。',
+      '何事もなく帰ってこられます。それが一番です。',
+      '電車は遅れそうで、遅れません。',
+      'いつもの道が、いつも通りです。',
+      '予定通りの道のりです。予定通り、というのが今日の答えです。',
+      '乗り換えはスムーズです。感動するほどでは、ありません。',
+      'いつもの景色が、いつも通りに流れていきます。',
+      '傘は持っていっても、開かずに済みそうです。',
+      '目的地には、普通に着きます。それで十分です。',
+      '歩く距離は、いつもと同じくらいです。',
+      '帰り道に、特に何もありません。平和な帰り道です。',
+      '雨は降りそうで、降りません。傘は念のためどうぞ。',
+      '平和なはずです。寄り道で良いことが起こりそうで、起こりません。平和です。',
+      '何も起こらなければ、それが正解です。',
+      '乗りたい電車は、目の前で発車しそうです。次がすぐ来ます。',
+      '寄り道の先に良いことは、今日はなさそうです。',
+      '空は怪しい色です。降るかどうかは、夕方の判断です。',
+      '少し遠回りになる日です。遠回りの分だけ、景色は増えます。',
+      '混みそうで、やっぱり混みます。でも、進みます。',
+      '良い景色に出会えそうで、出会えません。今日は移動の日です。',
+      '忘れ物に気づくのは、家を出てからです。戻れば済む話です。'
+    ]},
+    {name:'なくし物', w:1, pool:[
+      '見つかります。いつもの場所の、ひとつ奥です。',
+      '見つかります。かばんの小さいポケットを確認してください。',
+      '見つかります。昨日の足取りを戻ると、その途中に。',
+      '見つかります。ソファの隙間に、すっぽりとはまっています。',
+      '出てきます。本と本の間に、しおりのように挟まって。',
+      '見つかります。玄関の靴をどかした、その下です。',
+      '見つかります。冷蔵庫の上にあります。置いた本人が、忘れただけです。',
+      '出てきます。机の引き出しの、手紙の下から。',
+      '見つかります。誰かに聞けば、一発で分かります。',
+      '見つかります。枕の下です。夢の中でも探していたのでは。',
+      '見つかります。探すのをやめた頃に、ひょっこりと。',
+      '見つかります。人の目が入る場所に、堂々とあります。',
+      '見つかりそうです。本人は、もう探していません。',
+      '見つかるのは、もう少し先です。今は別の場所で休んでいます。',
+      '出てくる気配はあります。今日の主役は、ほかの物です。',
+      '見つかります。ただし、今日の用事が全部終わった後に。',
+      '見つかりそうです。探す場所は合っています。時間が、まだなだけです。',
+      '出てきます。次の洗濯のタイミングで、ひょいと顔を出します。',
+      '見つかるのは時間の問題です。その時間が、今日とは限りません。',
+      '出てきそうです。場所のヒントは、昨日の自分だけが知っています。',
+      '見つかりそうです。今日はまだ、見つかる前です。',
+      '出てくるのは、だいぶ先の掃除の時かもしれません。',
+      '見つかる気配だけはあります。期待は明日へ。',
+      '今日は見つかりません。物にも、休日が必要です。',
+      '出てきません。今日のところは、かくれんぼの勝ちです。',
+      '見つかりません。探す側が先に、おやつ休憩をどうぞ。',
+      '今日は空振りです。その分、部屋が少し片付きます。',
+      '見つかりません。明日の自分に、託しましょう。',
+      '今日は会えません。なくしたのではなく、置き場所が旅に出ています。',
+      '出てきません。探し物より先に、いいことが見つかるかもしれません。'
+    ]},
+    {name:'ラッキーおやつ', seasonal:1, pool:[
+      'プリン','クッキー','フィナンシェ','マドレーヌ','ゼリー','ドーナツ','カステラ','せんべい','ヨーグルト','チョコレート','シュークリーム','アイス','どら焼き','みたらし団子','羊羹','バウムクーヘン','マカロン','ロールケーキ','ショートケーキ','タルト','ティラミス','ポテトチップス','ポップコーン','グミ','マシュマロ','かりんとう','たい焼き','バナナ','キウイ','オレンジ','あられ','おかき','えびせんべい','揚げもち','豆菓子'
+    ]},
+    {name:'ラッキーアイテム', pool:[
+      'ハンカチ',
+      '赤いペン',
+      '小さな鏡',
+      'お気に入りのマグカップ',
+      '栞（しおり）',
+      '丸いもの',
+      '温かい飲み物',
+      '予備の傘',
+      'お気に入りの靴下',
+      '小さなポーチ',
+      '木の箸',
+      '白いタオル',
+      'お守り',
+      '腕時計',
+      '丸い缶のあめ',
+      '使い慣れたボールペン',
+      '小さな懐中電灯',
+      '折りたたみエコバッグ',
+      '鍵につけた鈴',
+      '読みかけの本'
+    ]},
+    {name:'ラッキーカラー', pool:[
+      'グレーゾーン','グレーゾーン','グレーゾーン','何色とも言えない色','曖昧なグレー','白とも黒ともつかない色','ゆきなの青','あみの赤','しおんの紫','りさのオレンジ','きょうかの黒','まことの緑'
+    ]},
+    {name:'ラッキーアクション', pool:[
+      '温かい飲み物を一杯、ゆっくり飲む',
+      '帰り道で一度だけ空を見上げる',
+      '誰かに「おつかれさま」と声を掛ける',
+      '深呼吸を3回する',
+      '机の上をひとつだけ片付ける',
+      '好きなおやつを半分、誰かと分ける',
+      '今日の分の期待は、明日に回す',
+      'いつもより少しだけ早く寝る',
+      '朝いちばんに窓を開けて、空気を入れ替える',
+      '靴をそろえて玄関に置く',
+      '今日の予定を、紙に3つだけ書く',
+      '好きな曲を1曲、最後まで聴く',
+      '肩をぐるりと3回まわす',
+      '帰りに、いつもと違う道を少しだけ歩く',
+      '冷蔵庫のプリンを、今日のご褒美にする',
+      '誰かの良いところを、ひとつ見つける',
+      '湯船にいつもより少し長くつかる',
+      '机の端のほこりを、指でひと拭きする',
+      '明日の服を、今夜のうちに決めておく',
+      '寝る前に、今日の良かったことをひとつ思い出す'
+    ]}
+  ];
+
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  // ラッキーおやつは季節で変わる（通年分に、その季節の分を足して引く）
+  var seasonalSnacks = {
+    spring: ['桜餅','草餅','うぐいす餅','三色団子','桜のアイス','いちご大福','いちご','桜まんじゅう','桜のゼリー','抹茶のアイス'],
+    summer: ['かき氷','水ようかん','あんみつ','ラムネ','わらび餅','スイカのゼリー','スイカ','メロン','もも'],
+    autumn: ['焼きいも','モンブラン','栗まんじゅう','大学いも','月見団子','さつまいものプリン','柿','梨','りんご'],
+    winter: ['みかん','雪見だいふく','ぜんざい','シュトーレン','焼きりんご','おしるこ','りんご','干し柿','金柑']
+  };
+  function snackPool(){
+    var m = new Date().getMonth() + 1;
+    var key = (m >= 3 && m <= 5) ? 'spring' : (m >= 6 && m <= 8) ? 'summer' : (m >= 9 && m <= 11) ? 'autumn' : 'winter';
+    var base = null;
+    sections.forEach(function(s){ if (s.seasonal) base = s.pool; });
+    return base.concat(seasonalSnacks[key]);
+  }
+  // 段階に全体の傾向を寄せて引く（良い3つ／中3つ／悪い3つの重みを段階で変える。項目ごとの混ざりは残る）
+  var gradeWeights = {
+    '特平和': [0.65, 0.30, 0.05],
+    '大平和': [0.55, 0.33, 0.12],
+    '中平和': [0.34, 0.33, 0.33],
+    '小平和': [0.12, 0.33, 0.55],
+    '平和？': [0.05, 0.30, 0.65]
+  };
+  function pickTier(pool, w){
+    var r = Math.random(), acc = 0, tier = 2;
+    for (var i = 0; i < 3; i++){ acc += w[i]; if (r < acc){ tier = i; break; } }
+    var size = Math.floor(pool.length / 3);
+    var part = pool.slice(tier * size, tier * size + size);
+    return part[Math.floor(Math.random() * part.length)];
+  }
+
+  function show(r){
+    var fimgs = document.querySelectorAll('.faceimg');
+    for (var i = 0; i < fimgs.length; i++){ fimgs[i].style.display = 'none'; }
+    document.getElementById('face_' + r.f).style.display = 'block';
+    document.getElementById('unsei').textContent = r.g;
+    document.getElementById('comment').textContent = r.c;
+    document.getElementById('poem').textContent = r.p;
+    var pn = document.getElementById('poemnote');
+    if (r.pn) { pn.textContent = r.pn; pn.style.display = 'block'; } else { pn.style.display = 'none'; }
+
+    var rows = document.getElementById('rows');
+    rows.innerHTML = '';
+    sections.forEach(function(s, i){
+      var div = document.createElement('div');
+      div.className = 'row';
+      div.innerHTML = '<dt></dt><dd></dd>';
+      div.querySelector('dt').textContent = s.name;
+      div.querySelector('dd').textContent = r.v[i];
+      rows.appendChild(div);
+    });
+    document.getElementById('slip').style.display = 'block';
+    document.getElementById('drawbox').style.display = 'none';
+    document.getElementById('redrawbox').style.display = 'none';
+  }
+
+
+
+  function draw(){
+    var g = pick(grades);
+    var jst = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Tokyo'}));
+    var anchor = new Date(2026, 11, 8);
+    var days = Math.floor((new Date(jst.getFullYear(), jst.getMonth(), jst.getDate()) - anchor) / 86400000);
+    var fi = ((days % 6) + 6) % 6;
+    var r = {
+      g: g,
+      p: pick(poems),
+      pn: '',
+      c: '',
+      f: fi,
+      v: sections.map(function(s){ return s.w ? pickTier(s.pool, gradeWeights[g]) : (s.seasonal ? pick(snackPool()) : pick(s.pool)); })
+    };
+    var fc = faces[r.f];
+    if (Math.random() < 0.25) {
+      var pd = pick(parodies);
+      r.p = pd.t;
+      r.pn = pd.g;
+    }
+    var ckeys = ['ami','yukina','makoto','risa','kyoka','shion'];
+    r.c = fc.name + '「' + comments[r.g][ckeys[r.f]] + '」';
+    document.getElementById('drawbox').style.display = 'block';
+    document.getElementById('redrawbox').style.display = 'none';
+    document.getElementById('slip').style.display = 'none';
+    var imgs = document.querySelectorAll('.holdimg');
+    for (var i = 0; i < imgs.length; i++){ imgs[i].style.display = 'none'; imgs[i].classList.remove('shaking-char'); }
+    var sf = document.getElementById('hold_' + r.f);
+    sf.style.display = 'block';
+    document.getElementById('shaking').textContent = fc.name + 'が みくじ筒を振っています…';
+    void sf.offsetWidth;
+    sf.classList.add('shaking-char');
+    setTimeout(function(){
+      sf.classList.remove('shaking-char');
+      document.getElementById('shaking').textContent = fc.name + 'の棒が出ました';
+    }, 1950);
+    setTimeout(function(){
+      try { localStorage.setItem('heiwa_mikuji', JSON.stringify({ d: todayKey, r: r })); } catch(e) {}
+      show(r);
+    }, 3600);
+  }
+
+  document.getElementById('redraw').addEventListener('click', draw);
+  var todayKey = (function(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
+  var saved = null;
+  try { saved = JSON.parse(localStorage.getItem('heiwa_mikuji') || 'null'); } catch(e) {}
+  if (saved && saved.d === todayKey && saved.r) {
+    show(saved.r);
+  } else {
+    setTimeout(draw, 500);
+  }
+})();
+</script>
+</body>
+</html>
