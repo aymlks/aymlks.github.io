@@ -556,7 +556,7 @@
 
   function draw(){
     var g = pick(grades);
-    var jst = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Tokyo'}));
+    var jst = mikujiNow();
     var anchor = new Date(2026, 11, 8);
     var days = Math.floor((new Date(jst.getFullYear(), jst.getMonth(), jst.getDate()) - anchor) / 86400000);
     var fi = ((days % 6) + 6) % 6;
@@ -597,7 +597,12 @@
   }
 
   document.getElementById('redraw').addEventListener('click', draw);
-  var todayKey = (function(){ var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
+  // みくじの1日は7:10に切り替わる（毎朝の投稿時刻に合わせる）
+  function mikujiNow(){
+    var jst = new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Tokyo'}));
+    return new Date(jst.getTime() - (7 * 60 + 10) * 60000);
+  }
+  var todayKey = (function(){ var d = mikujiNow(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem('heiwa_mikuji') || 'null'); } catch(e) {}
   if (saved && saved.d === todayKey && saved.r) {
