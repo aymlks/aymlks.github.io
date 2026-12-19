@@ -77,6 +77,7 @@
       <img class="stageface holdimg" id="hold_3" src="mikuji_hold/hold_risa.webp" alt="りさ" style="display:none">
       <img class="stageface holdimg" id="hold_4" src="mikuji_hold/hold_kyoka_smile.webp" alt="きょうか" style="display:none">
       <img class="stageface holdimg" id="hold_5" src="mikuji_hold/hold_shion.webp" alt="しおん" style="display:none">
+      <img class="stageface holdimg" id="hold_all" src="mikuji_hold/hold_all.webp" alt="6人全員" style="display:none">
       <p class="shaking" id="shaking">案内役が来ます…</p>
     </div>
   </div>
@@ -576,7 +577,10 @@
     var jst = mikujiNow();
     var anchor = new Date(2026, 11, 8);
     var days = Math.floor((new Date(jst.getFullYear(), jst.getMonth(), jst.getDate()) - anchor) / 86400000);
-    var fi = calledFi >= 0 ? calledFi : ((days % 6) + 6) % 6;
+    var dow = jst.getDay();
+    var dutyByDow = [-1, 5, 0, 1, 2, 3, 4]; // 日=全員、月しおん、火あみ、水ゆきな、木まこと、金りさ、土きょうか
+    var showAll = calledAll || (calledFi < 0 && dow === 0);
+    var fi = calledFi >= 0 ? calledFi : (dow === 0 ? ((days % 6) + 6) % 6 : dutyByDow[dow]);
     var r = {
       g: g,
       p: pick(poems),
@@ -598,14 +602,14 @@
     document.getElementById('slip').style.display = 'none';
     var imgs = document.querySelectorAll('.holdimg');
     for (var i = 0; i < imgs.length; i++){ imgs[i].style.display = 'none'; imgs[i].classList.remove('shaking-char'); }
-    var sf = document.getElementById('hold_' + r.f);
+    var sf = document.getElementById(showAll ? 'hold_all' : 'hold_' + r.f);
     sf.style.display = 'block';
-    document.getElementById('shaking').textContent = fc.name + 'が みくじ筒を振っています…';
+    document.getElementById('shaking').textContent = showAll ? '6人で みくじ筒を振っています…' : fc.name + 'が みくじ筒を振っています…';
     void sf.offsetWidth;
     sf.classList.add('shaking-char');
     setTimeout(function(){
       sf.classList.remove('shaking-char');
-      document.getElementById('shaking').textContent = fc.name + 'の棒が出ました';
+      document.getElementById('shaking').textContent = showAll ? '6人の棒が出ました' : fc.name + 'の棒が出ました';
     }, 1950);
     setTimeout(function(){
       try { localStorage.setItem('heiwa_mikuji', JSON.stringify({ d: todayKey, r: r })); } catch(e) {}
@@ -619,10 +623,12 @@
     return new Date(new Date().toLocaleString('en-US', {timeZone: 'Asia/Tokyo'}));
   }
   // 呼ばれたキャラクター（入口カードから ?c= で渡る）。無ければその日の当番
+  var calledAll = false;
   var calledFi = (function(){
-    var m = /[?&]c=(ami|yukina|makoto|risa|kyoka|shion)(?:&|$)/.exec(location.search);
+    var m = /[?&]c=(ami|yukina|makoto|risa|kyoka|shion|all)(?:&|$)/.exec(location.search);
     if (!m) return -1;
     try { history.replaceState(null, '', location.pathname); } catch(e) {}
+    if (m[1] === 'all') { calledAll = true; return -1; }
     return ['ami','yukina','makoto','risa','kyoka','shion'].indexOf(m[1]);
   })();
   var todayKey = (function(){ var d = mikujiNow(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
