@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aymlks.jp/</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://aymlks.jp/</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aymlks.jp/characters.html</loc><lastmod>2026-11-23</lastmod></url>
-  <url><loc>https://aymlks.jp/gallery.html</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://aymlks.jp/gallery.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aymlks.jp/latest.html</loc><lastmod>2026-11-23</lastmod></url>
   <url><loc>https://aymlks.jp/ep00.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aymlks.jp/ep01.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -38,6 +38,13 @@
   <url><loc>https://aymlks.jp/ep31.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aymlks.jp/ep32.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aymlks.jp/ep33.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://aymlks.jp/ep34.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep35.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep36.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep37.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep38.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep39.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/ep40.html</loc><lastmod>2026-12-21</lastmod></url>
   <url><loc>https://aymlks.jp/cm00v3.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aymlks.jp/cm01.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://aymlks.jp/cm02.html</loc><lastmod>2026-11-27</lastmod></url>
@@ -80,4 +87,11 @@
   <url><loc>https://aymlks.jp/g30.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aymlks.jp/g31.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://aymlks.jp/g32.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://aymlks.jp/g33.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g34.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g35.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g36.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g37.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g38.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://aymlks.jp/g39.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
